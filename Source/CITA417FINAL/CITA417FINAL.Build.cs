@@ -20,7 +20,7 @@ public class CITA417FINAL : ModuleRules
 			"UMG",
 			"Slate",
 			"AIModule", 
-			"NavigationSystem", 
+			"NavigationSystem", "UMG", "Slate", "SlateCore",
 			"GameplayTasks"
 		});
 

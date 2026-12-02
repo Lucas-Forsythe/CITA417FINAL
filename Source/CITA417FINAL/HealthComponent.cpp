@@ -46,3 +46,10 @@ void UHealthComponent::HandleTakeAnyDamage(AActor* DamagedActor, float Damage, c
 		}
 	}
 }
+
+void UHealthComponent::SetMaxHealth(float NewMax)
+{
+	MaxHealth = FMath::Max(1.f, NewMax);
+	CurrentHealth = MaxHealth;
+	OnHealthChanged.Broadcast(CurrentHealth, MaxHealth);
+}

@@ -22,6 +22,9 @@ public:
 
 	UFUNCTION(BlueprintPure) float GetHealth() const { return CurrentHealth; }
 	UFUNCTION(BlueprintPure) bool IsDead() const { return bIsDead; }
+	
+	UFUNCTION(BlueprintPure) float GetHealthPercent() const { return MaxHealth > 0.f ? CurrentHealth / MaxHealth : 0.f; }
+	void SetMaxHealth(float NewMax);
 
 protected:
 	virtual void BeginPlay() override;
