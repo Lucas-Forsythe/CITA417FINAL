@@ -24,12 +24,21 @@ EBTNodeResult::Type UBTTask_FindPatrolPoint::ExecuteTask(UBehaviorTreeComponent&
 		return EBTNodeResult::Failed;
 	}
 
-	const FVector Home = BB->GetValueAsVector(HomeKey.SelectedKeyName);
+	// Snap the saved home to the navmesh first (it may have been recorded in mid-air)
+	FVector Origin = BB->GetValueAsVector(HomeKey.SelectedKeyName);
+	FNavLocation Projected;
+	if (Nav->ProjectPointToNavigation(Origin, Projected, FVector(500.f, 500.f, 2000.f)))
+	{
+		Origin = Projected.Location;
+	}
+
 	FNavLocation Result;
-	if (Nav->GetRandomReachablePointInRadius(Home, PatrolRadius, Result))
+	if (Nav->GetRandomReachablePointInRadius(Origin, PatrolRadius, Result))
 	{
 		BB->SetValueAsVector(PatrolLocationKey.SelectedKeyName, Result.Location);
 		return EBTNodeResult::Succeeded;
 	}
+
+	UE_LOG(LogTemp, Warning, TEXT("FindPatrolPoint: no navmesh point near %s (is it inside the Nav Mesh Bounds Volume?)"), *Origin.ToString());
 	return EBTNodeResult::Failed;
 }

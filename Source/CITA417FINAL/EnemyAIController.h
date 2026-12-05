@@ -6,6 +6,7 @@
 #include "EnemyAIController.generated.h"
 
 class UBehaviorTree;
+class UAISenseConfig_Sight;
 
 UCLASS()
 class CITA417FINAL_API AEnemyAIController : public AAIController
@@ -30,6 +31,12 @@ protected:
 	UPROPERTY(EditAnywhere, Category="AI|Blackboard Keys") FName LastKnownLocationKey = TEXT("LastKnownLocation");
 	UPROPERTY(EditAnywhere, Category="AI|Blackboard Keys") FName HomeLocationKey = TEXT("HomeLocation");
 
+	UPROPERTY(EditAnywhere, Category="AI|Sight", meta=(ClampMin="0")) float SightRadius = 3500.f;
+	UPROPERTY(EditAnywhere, Category="AI|Sight", meta=(ClampMin="0")) float LoseSightRadius = 4000.f;
+	UPROPERTY(EditAnywhere, Category="AI|Sight", meta=(ClampMin="1", ClampMax="180")) float PeripheralVisionAngle = 120.f;
+
 private:
+	UPROPERTY() TObjectPtr<UAISenseConfig_Sight> SightConfig;
+
 	FTimerHandle SearchTimerHandle;
 };

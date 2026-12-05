@@ -16,22 +16,27 @@ AEnemyAIController::AEnemyAIController()
 	UAIPerceptionComponent* Perception = CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("AIPerception"));
 	SetPerceptionComponent(*Perception);
 
-	UAISenseConfig_Sight* Sight = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("SightConfig"));
-	Sight->SightRadius = 1500.f;
-	Sight->LoseSightRadius = 1800.f;
-	Sight->PeripheralVisionAngleDegrees = 70.f;
-	Sight->DetectionByAffiliation.bDetectEnemies = true;
-	Sight->DetectionByAffiliation.bDetectNeutrals = true;
-	Sight->DetectionByAffiliation.bDetectFriendlies = true;
-	Perception->ConfigureSense(*Sight);
-	Perception->SetDominantSense(Sight->GetSenseImplementation());
+	SightConfig = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("SightConfig"));
+	SightConfig->DetectionByAffiliation.bDetectEnemies = true;
+	SightConfig->DetectionByAffiliation.bDetectNeutrals = true;
+	SightConfig->DetectionByAffiliation.bDetectFriendlies = true;
+	Perception->ConfigureSense(*SightConfig);
+	Perception->SetDominantSense(SightConfig->GetSenseImplementation());
 }
 
 void AEnemyAIController::BeginPlay()
 {
 	Super::BeginPlay();
+
 	if (UAIPerceptionComponent* Perception = GetAIPerceptionComponent())
 	{
+		if (SightConfig)
+		{
+			SightConfig->SightRadius = SightRadius;
+			SightConfig->LoseSightRadius = FMath::Max(LoseSightRadius, SightRadius);
+			SightConfig->PeripheralVisionAngleDegrees = PeripheralVisionAngle;
+			Perception->ConfigureSense(*SightConfig);   // re-apply the editable values
+		}
 		Perception->OnTargetPerceptionUpdated.AddUniqueDynamic(this, &AEnemyAIController::HandleTargetPerceptionUpdated);
 	}
 }
