@@ -13,7 +13,9 @@ Animation architecture, WeaponComponent + HealthComponent, EnemyAIController + B
 
 ## Individual extensions
 A. WaveManager (data-driven waves, two enemy types)
+
 B. Game flow: score, win/lose, restart (SurvivalGameMode), damage audio
+
 C. UI: title screen, HUD, end screen
 
 <img width="1021" height="494" alt="image" src="https://github.com/user-attachments/assets/8f8167e3-266d-46f3-9816-f2cb8e7ce761" />
