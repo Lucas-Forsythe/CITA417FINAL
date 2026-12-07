@@ -1,4 +1,43 @@
 # CITA417FINAL
+# [Stealth Sam] – CITA417 Game Engine Architecture, Fall 2026
+Student: [Lucas Forsythe]
+
+## Overview and core loop
+Players take on the role of stealth Sam. Players must sneak around and take shots at enemies from behind cover and breaking line of sight. Survive all three waves and you win. Health brought down to 0 results in a game over and an option to restart or quit. 
+
+## Controls and how to run
+WASD move, Mouse look, Space jump, Left Mouse fire. Launch the .exe in build folder.
+
+## Common foundation (Labs 08-10)
+Animation architecture, WeaponComponent + HealthComponent, EnemyAIController + Behavior Tree.
+
+## Individual extensions
+A. WaveManager (data-driven waves, two enemy types)
+B. Game flow: score, win/lose, restart (SurvivalGameMode), damage audio
+C. UI: title screen, HUD, end screen
+
+<img width="1021" height="494" alt="image" src="https://github.com/user-attachments/assets/8f8167e3-266d-46f3-9816-f2cb8e7ce761" />
+<img width="1018" height="496" alt="image" src="https://github.com/user-attachments/assets/18b8b30b-4c19-4a35-a9a8-517f7f02b77f" />
+
+
+## Architecture
+```
+Title (MenuGameMode + WBP_Title) → L_Arena
+SurvivalGameMode ◄── WaveManager ──spawns──► BP_EnemyAI (AIController + BT)
+        │ listens: kills, all waves cleared      │ same Character, WeaponComponent, HealthComponent
+        └ listens: player HealthComponent death   └ same AnimInstance / ABP_Character
+WBP_HUD polls GameMode and the player's HealthComponent
+```
+
+## Technical decisions and trade-offs
+Made enemies spend more time searching for player, draws more processing power and can lead to them not wandering as much.
+
+##Unfinished Items
+No custom character models or held weapon models
+
+##Credits
+Sound Effect by <a href="https://pixabay.com/users/yarzur_ofc-49620193/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Diego Nasc</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Pixabay</a>
+
 ## Lab 10: Autonomous AI & Systems Integration
 ```
 Player Controller → ACITA417FINALCharacter ◄── possesses ── AEnemyAIController
