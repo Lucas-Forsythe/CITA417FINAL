@@ -1,6 +1,6 @@
 # CITA417FINAL
-# [Stealth Sam] – CITA417 Game Engine Architecture, Fall 2026
-Student: [Lucas Forsythe]
+# Stealth Sam – CITA417 Game Engine Architecture, Fall 2026
+Student: Lucas Forsythe
 
 ## Overview and core loop
 Players take on the role of stealth Sam. Players must sneak around and take shots at enemies from behind cover and breaking line of sight. Survive all three waves and you win. Health brought down to 0 results in a game over and an option to restart or quit. 
@@ -64,11 +64,11 @@ Input (IA_Fire) → Character → WeaponComponent → Line Trace → ApplyPointD
 
 **Independent improvement:** Fire cooldown (rate of fire) in WeaponComponent, plus an upper-body attack layer driven by an `IsAttacking` fact exposed through the Lab 08 AnimInstance.
 
-# CITA417FINAL – Lab 08: Character State \& Animation Architecture
+## CITA417FINAL – Lab 08: Character State \& Animation Architecture
 
 
 
-## Architecture
+**Architecture**
 
 ```
 
@@ -86,13 +86,13 @@ Gameplay / Character State  →  Animation Blueprint / State Machine / Blend Spa
 
 
 
-## Debug evidence
+**Debug evidence**
 
 On-screen text in `NativeUpdateAnimation` shows Speed, Direction, and Airborne. They are produced by the Character getters and consumed by `UCITA417AnimInstance` and `ABP\_Character`.
 
 
 
-## Independent improvement
+**Independent improvement**
 
 Landing state. The Animation Blueprint enters Land when `bIsAirborne` goes false, so no new gameplay code is needed. It shows that new animation behavior can be added purely in the animation layer.
 
