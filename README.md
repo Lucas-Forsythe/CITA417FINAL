@@ -50,6 +50,8 @@ Sound Effect by <a href="https://pixabay.com/users/yarzur_ofc-49620193/?utm_sour
 
 ## Slides <a href="https://docs.google.com/presentation/d/12yuR55K9hIbButaoVemP3A4IhhhWNRhxvKfDUC8USqE/edit?usp=sharing">Slides</a>
 
+## Build <a href="https://docs.google.com/presentation/d/12yuR55K9hIbButaoVemP3A4IhhhWNRhxvKfDUC8USqE/edit?usp=sharing">Build</a>
+
 ## Lab 10: Autonomous AI & Systems Integration
 ```
 Player Controller → ACITA417FINALCharacter ◄── possesses ── AEnemyAIController
