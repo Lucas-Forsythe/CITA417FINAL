@@ -34,10 +34,10 @@ WBP_HUD polls GameMode and the player's HealthComponent
 ## Technical decisions and trade-offs
 Made enemies spend more time searching for player, draws more processing power and can lead to them not wandering as much.
 
-##Unfinished Items
+## Unfinished Items
 No custom character models or held weapon models
 
-##Credits
+## Credits
 Sound Effect by <a href="https://pixabay.com/users/yarzur_ofc-49620193/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Diego Nasc</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Pixabay</a>
 
 ## Lab 10: Autonomous AI & Systems Integration
