@@ -35,7 +35,15 @@ WBP_HUD polls GameMode and the player's HealthComponent
 Made enemies spend more time searching for player, draws more processing power and can lead to them not wandering as much.
 
 ## Unfinished Items
-No custom character models or held weapon models
+No custom character models or held weapon models, no health pickups.
+
+## Comparison
+Unreal is a much more professional feeling software and comes packaged with several tools that make it easier to convience ideas and how to start implementing them inside of my projects. Howeveer it was much harder for me due to the pivot to c++ and the several issues of just getting it to a point where I could work on a project wihtout thousands of errors due to ancient files form VS 2016 not being installed.
+
+Unity is much more of an indie to small team engine and while it can seem very limiting at first my experience lends me a warmer respoinse to using it. Even if only because I use c# more readily on the daily than c++. It was also much more beginner friendly in my expierence.
+
+## Known Issues
+Occasionally enemies idle longer than they should and enemies do not turn around when being shot at.
 
 ## Credits
 Sound Effect by <a href="https://pixabay.com/users/yarzur_ofc-49620193/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Diego Nasc</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Pixabay</a>
