@@ -40,7 +40,7 @@ No custom character models or held weapon models
 ## Credits
 Sound Effect by <a href="https://pixabay.com/users/yarzur_ofc-49620193/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Diego Nasc</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=324520">Pixabay</a>
 
-## Slides <a href="https://docs.google.com/presentation/d/12yuR55K9hIbButaoVemP3A4IhhhWNRhxvKfDUC8USqE/edit?usp=sharing"></a>
+## Slides <a href="https://docs.google.com/presentation/d/12yuR55K9hIbButaoVemP3A4IhhhWNRhxvKfDUC8USqE/edit?usp=sharing">Slides</a>
 
 ## Lab 10: Autonomous AI & Systems Integration
 ```
